@@ -1,0 +1,42 @@
+# --- FastAPI + ASGI Server ---
+fastapi
+uvicorn[standard]
+python-multipart
+
+# --- LangChain + LangGraph ---
+langchain
+langchain-core
+langchain-community
+langgraph
+langchain-text-splitters
+
+# --- LLM Providers ---
+openai        # optional
+tiktoken
+
+# --- Local Embedding Models (Sentence Transformers) ---
+sentence-transformers
+
+# --- Vector Database (ChromaDB) ---
+chromadb
+
+# --- Document Processing ---
+PyPDF2
+python-docx
+pytesseract
+pdf2image
+Pillow
+
+# --- Streamlit Frontend ---
+streamlit
+requests
+
+# --- Utility & Logging ---
+python-dotenv
+loguru
+tenacity
+
+# --- Extra Tools (for agents, memory, scraping, async calls) ---
+redis
+httpx
+beautifulsoup4
