@@ -1,0 +1,14 @@
+# ============================
+# STREAMLIT FRONTEND DOCKERFILE
+# ============================
+FROM python:3.11-slim
+
+WORKDIR /frontend
+
+RUN pip install streamlit requests
+
+COPY frontend ./frontend
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "frontend/streamlit_app.py", "--server.address=0.0.0.0"]
