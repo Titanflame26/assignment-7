@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: dockerfile.backend
+    container_name: rag-backend
+    ports:
+      - "8000:8000"
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OLLAMA_MODEL: llama3
+      OLLAMA_BASE_URL: http://ollama:11434
+      CHROMA_DB_DIR: /data/chroma
+      EMBEDDING_MODEL: all-MiniLM-L6-v2
+    volumes:
+      - ./app:/app/app            # mount source code
+      - chroma_data:/data/chroma
+    depends_on:
+      - ollama
+
+    develop:
+      watch:
+        - action: sync
+          path: ./app
+          target: /app/app
+        - action: rebuild
+          path: requirements.txt
+
+  frontend:
+    build:
+      context: .
+      dockerfile: dockerfile.frontend
+    container_name: rag-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://backend:8000
+    volumes:
+      - ./frontend:/frontend/frontend
+    depends_on:
+      - backend
+
+    develop:
+      watch:
+        - action: sync
+          path: ./frontend
+          target: /frontend/frontend
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    command: ["serve"]
+
+volumes:
+  chroma_data:
+  ollama_data:
