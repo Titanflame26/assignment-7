@@ -66,4 +66,15 @@ Setup:
 2)Install requirements
 
  -->pip install -r requirements.txt
+
+3)Run backend server
+
+  --->Uvicorn run app.man:app
+
+4)Run the frontend file
+
+   --->streamlit run streamlit_app.py
+
+
+   
  
